@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michelle Gonzales | Administrative & Financial Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2A4A;
+    --navy-mid: #243660;
+    --navy-light: #E8EDF6;
+    --gold: #C8963E;
+    --gold-light: #F5E8D0;
+    --white: #FFFFFF;
+    --gray: #6B7A99;
+    --border: #D6DCE8;
+    --light-bg: #F4F6FB;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 3rem;
+    background: var(--navy);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    border: none;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.25rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    min-height: 80vh;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.75rem;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 2.25rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-right {
+    background: var(--navy-mid);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    gap: 1.25rem;
+  }
+  .photo-frame {
+    width: 230px;
+    height: 290px;
+    border: 2px solid rgba(200,150,62,0.35);
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .avail-badge {
+    background: rgba(200,150,62,0.12);
+    border: 1px solid rgba(200,150,62,0.3);
+    padding: 0.5rem 1.25rem;
+    text-align: center;
+  }
+  .avail-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .avail-text {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .tz-note {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--navy-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 2.5rem;
+    animation: scroll 24s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-white { background: var(--white); }
+  .section-light { background: var(--light-bg); }
+  .section-navy { background: var(--navy); color: #fff; }
+  .section-gold { background: var(--gold); }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-label-dark { color: var(--gold); }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .section-heading-white { color: #fff; }
+  .section-sub {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  /* EXPERTISE */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2.5rem;
+  }
+  .exp-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .exp-card:hover { background: var(--light-bg); }
+  .exp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--border);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .exp-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .exp-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+  .exp-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-light);
+    padding: 0.2rem 0.55rem;
+    margin-top: 1rem;
+  }
+
+  /* WORK SAMPLES */
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 2.5rem;
+  }
+  .sample-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .sample-card:hover { border-color: var(--gold); }
+  .sample-img {
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    background: var(--navy-light);
+    position: relative;
+  }
+  .sample-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .sample-card:hover .sample-img img { transform: scale(1.03); }
+  .sample-cat {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+  }
+  .sample-body { padding: 1rem 1.1rem; }
+  .sample-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .sample-desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* PROCESS */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+  .process-line {
+    position: absolute;
+    top: 22px;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: var(--border);
+  }
+  .step { padding: 0 1.5rem 0 0; }
+  .step-num {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  .step-num span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* TOOLS */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .tool-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    transition: border-color 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--gold); }
+  .tool-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .tool-name { font-size: 12px; color: var(--navy); }
+
+  /* CERTS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 2rem;
+  }
+  .cert-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.25rem;
+    background: rgba(255,255,255,0.04);
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(200,150,62,0.4); }
+  .cert-card-featured {
+    border-color: rgba(200,150,62,0.55) !important;
+    background: rgba(200,150,62,0.08) !important;
+  }
+  .cert-badge-new {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #fff;
+    padding: 0.15rem 0.5rem;
+  }
+  .cert-issuer {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .cert-name {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.35;
+  }
+
+  /* FAQ ACCORDION */
+  .faq-list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    max-width: 760px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--gold); }
+  .faq-item.open .faq-q { color: var(--gold); }
+  .faq-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    gap: 1rem;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+  .faq-btn:hover .faq-q { color: var(--gold); }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    transition: color 0.2s;
+    flex: 1;
+  }
+  .faq-icon {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), color 0.2s;
+    user-select: none;
+  }
+  .faq-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.4,0,0.2,1);
+  }
+  .faq-item.open .faq-body {
+    grid-template-rows: 1fr;
+  }
+  .faq-body-inner {
+    overflow: hidden;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.8;
+    padding-bottom: 1.5rem;
+    padding-right: 2.5rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+    margin-left: 0.1rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* GLINT on exp-cards */
+  .exp-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 60px;
+    height: 200%;
+    background: linear-gradient(105deg, transparent 40%, rgba(200,150,62,0.12) 50%, transparent 60%);
+    transform: skewX(-15deg) translateX(-100%);
+    transition: none;
+  }
+  .exp-card:hover::after {
+    transform: skewX(-15deg) translateX(600%);
+    transition: transform 0.6s ease;
+  }
+
+  /* GOLD underline on section headings */
+  .section-heading {
+    position: relative;
+    display: inline-block;
+  }
+  .section-heading::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 6px;
+    transition: width 0.5s ease;
+  }
+  section:hover .section-heading::after { width: 100%; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--gold);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+  .cta-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .cta-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .cta-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.85; }
+  .cta-btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s;
+  }
+  .cta-btn-ghost:hover { border-color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 1.25rem; }
+  .footer-links a {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.25rem 2rem; }
+    .hero-right { padding: 2rem 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .process-line { display: none; }
+    .step { padding: 0; margin-bottom: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem 1.25rem; }
+    .cta-section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Michelle Gonzales</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+  </ul>
+  <a class="nav-cta" href="https://cal.com/michgonzalesva" target="_blank">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Virtual Assistant · Finance & Operations</div>
+    <h1 class="hero-name">Michelle<br><em>Gonzales</em></h1>
+    <p class="hero-sub">Administrative · Accounts Receivable · Bookkeeping · Payroll</p>
+    <p class="hero-desc">I help growing businesses stay organized, financially clear, and operationally sharp — so you can focus on what matters most.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://cal.com/michgonzalesva" target="_blank">Book Discovery Call</a>
+      <a class="btn-ghost" href="#work">View Work Samples</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="https://michgonzalescareer-wq.github.io/michelle-va/gonzales/Gonzales_Michelle.jpg" alt="Michelle Gonzales">
+    </div>
+    <div class="avail-badge">
+      <span class="avail-dot"></span>
+      <span class="avail-text">Available Now</span>
+    </div>
+    <p class="tz-note">US · UK · AU Timezones</p>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Executive Administration</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bookkeeping Support</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Accounts Receivable</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Payroll Documentation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>QuickBooks Online</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Financial Reporting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Calendar Management</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Cash Flow Tracking</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Executive Administration</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bookkeeping Support</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Accounts Receivable</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Payroll Documentation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>QuickBooks Online</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Financial Reporting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Calendar Management</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Cash Flow Tracking</span>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section class="section-white" id="expertise">
+  <div class="section-label">Core Expertise</div>
+  <h2 class="section-heading">Where I make an impact</h2>
+  <p class="section-sub">Structured, reliable support across the operations and finance functions that keep your business running.</p>
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Executive Administration</div>
+      <div class="exp-desc">Email organization, scheduling, document management, and calendar coordination across timezones.</div>
+      <span class="exp-tag">Operations</span>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Bookkeeping Support</div>
+      <div class="exp-desc">Transaction documentation, record organization, and QuickBooks-ready categorization.</div>
+      <span class="exp-tag">Finance</span>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">03</div>
+      <div class="exp-title">Accounts Receivable</div>
+      <div class="exp-desc">Invoice creation, progress billing, payment monitoring, and AR tracking for service firms.</div>
+      <span class="exp-tag">Finance</span>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Payroll Documentation</div>
+      <div class="exp-desc">Organizing payroll records, salary tracking, and end-to-end disbursement documentation.</div>
+      <span class="exp-tag">HR Support</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="section-light" id="work">
+  <div class="section-label">Work Samples</div>
+  <h2 class="section-heading">Results that speak for themselves</h2>
+  <p class="section-sub">A selection of deliverables from real client work across finance, operations, and administration.</p>
+  <div class="samples-grid">
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/strategic-calendar-mgmt.png" alt="Calendar Management">
+        <span class="sample-cat">Operations</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Strategic Calendar Management</div>
+        <div class="sample-desc">Time-blocking with buffer zones & multi-timezone coordination.</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/profitandloss.jpg" alt="Profit and Loss">
+        <span class="sample-cat">QuickBooks</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Profit & Loss Analysis</div>
+        <div class="sample-desc">Financial health reporting with year-over-year trend analysis.</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/balancesheet.jpg" alt="Balance Sheet">
+        <span class="sample-cat">QuickBooks</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Statement of Financial Position</div>
+        <div class="sample-desc">Accurate reporting of assets, liabilities, and equity.</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/expense_tracking.png" alt="Expense Tracking">
+        <span class="sample-cat">Financial Admin</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Expense Tracking & Analysis</div>
+        <div class="sample-desc">Real-time spending oversight and budget reconciliation.</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/payroll_management.png" alt="Payroll Management">
+        <span class="sample-cat">HR Support</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Payroll Management</div>
+        <div class="sample-desc">Tax compliance, deductions & secure disbursement tracking.</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-img">
+        <img src="https://michgonzalescareer-wq.github.io/michelle-va/qbo/progress_billing.png" alt="Progress Billing">
+        <span class="sample-cat">Accounts Receivable</span>
+      </div>
+      <div class="sample-body">
+        <div class="sample-title">Progress Billing & Invoicing</div>
+        <div class="sample-desc">Milestone-based billing and AR tracking for service projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-white" id="process">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-heading">A clear path from chaos to clarity</h2>
+  <p class="section-sub">A straightforward onboarding designed to get you organized fast, with zero disruption to your workflow.</p>
+  <div class="process-grid">
+    <div class="process-line"></div>
+    <div class="step">
+      <div class="step-num"><span>1</span></div>
+      <div class="step-title">Discovery Call</div>
+      <div class="step-desc">We discuss your bottlenecks, transaction volume, and specific administrative needs.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>2</span></div>
+      <div class="step-title">System Access</div>
+      <div class="step-desc">Secure onboarding with view/edit-only permissions to the necessary tools.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>3</span></div>
+      <div class="step-title">Implementation</div>
+      <div class="step-desc">Organizing records, tracking AR, and streamlining your daily admin tasks.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>4</span></div>
+      <div class="step-title">Review & Scale</div>
+      <div class="step-desc">Regular updates and monthly reports to keep operations at peak efficiency.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section-light">
+  <div class="section-label">Tech Stack</div>
+  <h2 class="section-heading">Tools I work fluently with</h2>
+  <div class="tools-row">
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">QuickBooks Online</span></div>
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">Microsoft Excel</span></div>
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">Google Workspace</span></div>
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">Microsoft 365</span></div>
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">Canva</span></div>
+    <div class="tool-chip"><span class="tool-dot"></span><span class="tool-name">ChatGPT / AI Tools</span></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section-navy" id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-heading section-heading-white">Certified & continuously learning</h2>
+  <div class="certs-grid">
+    <div class="cert-card cert-card-featured"><div class="cert-issuer">QuickBooks</div><div class="cert-name">QuickBooks Online Certified User</div><div class="cert-badge-new">New</div></div>
+    <div class="cert-card"><div class="cert-issuer">Alison</div><div class="cert-name">Diploma in Financial Accounting</div></div>
+    <div class="cert-card"><div class="cert-issuer">Alison</div><div class="cert-name">Accounting Basics</div></div>
+    <div class="cert-card"><div class="cert-issuer">TESDA</div><div class="cert-name">Introduction to Bookkeeping</div></div>
+    <div class="cert-card"><div class="cert-issuer">TESDA</div><div class="cert-name">Journalizing Transactions</div></div>
+    <div class="cert-card"><div class="cert-issuer">Alison</div><div class="cert-name">Accounts Receivable Management</div></div>
+    <div class="cert-card"><div class="cert-issuer">Alison</div><div class="cert-name">Gmail & Calendar Masterclass</div></div>
+    <div class="cert-card"><div class="cert-issuer">The VA Ladder</div><div class="cert-name">Intro to Google Workspace</div></div>
+    <div class="cert-card"><div class="cert-issuer">Alison</div><div class="cert-name">Google Workspace Features & Applications</div></div>
+    <div class="cert-card"><div class="cert-issuer">Canva</div><div class="cert-name">Canva Visual Suite</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-white" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-heading">Common questions answered</h2>
+  <div class="faq-list">
+
+    <div class="faq-item reveal">
+      <button class="faq-btn" aria-expanded="false">
+        <span class="faq-q">Do you offer trial work?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <div class="faq-a">Yes. I offer a 1-week paid trial to ensure workflow compatibility before committing to a longer arrangement.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-delay-1">
+      <button class="faq-btn" aria-expanded="false">
+        <span class="faq-q">How do you handle QuickBooks if you are currently learning it?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <div class="faq-a">My foundation is in accounting fundamentals — debits, credits, and the full accounting cycle. The "learning" refers to mastering the QuickBooks interface shortcuts. The math and accuracy behind your reports are never in question.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-delay-2">
+      <button class="faq-btn" aria-expanded="false">
+        <span class="faq-q">What is the financial advantage of hiring me now?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <div class="faq-a">You get high-level administrative support at a growth-friendly rate — an operational partner who already understands financial logic, without the cost of a senior firm.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-delay-3">
+      <button class="faq-btn" aria-expanded="false">
+        <span class="faq-q">Which timezones do you support?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <div class="faq-a">I work with businesses across US, UK, and Australian timezones.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-delay-4">
+      <button class="faq-btn" aria-expanded="false">
+        <span class="faq-q">What payment methods do you accept?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <div class="faq-a">Payments can be made via bank transfer or PayPal depending on agreement.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-heading">Let's organize your growth</h2>
+  <p class="cta-sub">Ready to delegate your administrative burden and focus on scaling?</p>
+  <div class="cta-links">
+    <a class="cta-btn" href="https://cal.com/michgonzalesva" target="_blank">Book Discovery Call</a>
+    <a class="cta-btn-ghost" href="mailto:michgonzales.career@gmail.com">Send an Email</a>
+    <a class="cta-btn-ghost" href="https://wa.me/639654033089" target="_blank">WhatsApp</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Michelle Gonzales · Virtual Assistant</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/michgonzalesva" target="_blank">LinkedIn</a>
+    <a href="https://wa.me/639654033089" target="_blank">WhatsApp</a>
+    <a href="mailto:michgonzales.career@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  // ── FAQ ACCORDION ──────────────────────────────────────────────
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+      });
+      // Open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── SCROLL REVEAL ──────────────────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Also add reveal class to exp-cards, cert-cards, sample-cards
+  document.querySelectorAll('.exp-card, .cert-card, .sample-card, .step').forEach((el, i) => {
+    el.classList.add('reveal');
+    if (i % 4 === 1) el.classList.add('reveal-delay-1');
+    if (i % 4 === 2) el.classList.add('reveal-delay-2');
+    if (i % 4 === 3) el.classList.add('reveal-delay-3');
+    observer.observe(el);
+  });
+
+  // ── AVAIL DOT PULSE ────────────────────────────────────────────
+  const style = document.createElement('style');
+  style.textContent = `
+    .avail-dot {
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,62,0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(200,150,62,0); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
